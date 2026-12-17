@@ -1,6 +1,6 @@
 # 🏈 Reading the Room: NFL Team Strength from Social-Media Word Vectors
 
-**NLP 542 Final Project** · [Your name(s)]
+**NLP 542 Final Project** · <b>Benjamin Haddad</b>
 
 Can the way fans talk about a team predict whether it wins? We train word embeddings on NFL posts from X and Bluesky, treat each team's name as a vector, and ask whether those vectors, learned only from text, can pick game winners. We compare against an Elo baseline and test whether fine-tuning the embeddings with a CNN improves them.
 
@@ -32,16 +32,18 @@ The features are antisymmetric, so swapping the teams flips the sign of `x`. We 
 
 Rollout picks vs. real weeks 3+ results (out-of-sample):
 
-| Method | Pick accuracy |
+| Method | Pick accuracy (160 games, weeks 3–13) |
 |---|---|
-| Always pick home | see `rollout_sentiment.py` output |
-| CBOW win-axis rollout | 0.537 |
-| CNN fine-tuned embeddings | 0.600 |
+| Always pick home | 0.525 |
+| Sentiment-rating rollout | 0.456 |
+| CBOW win-axis rollout | 0.613 |
 | Elo baseline | 0.656 |
+| CNN fine-tuned embeddings | 0.662 |
 
 Takeaways:
-- Fine-tuning the vectors with the CNN beat plain CBOW, but Elo, which uses no text, is still ahead.
-- The sample is small (32 training games), so differences of a few points are within noise.
+- Fine-tuning the vectors with the CNN improved on plain CBOW (0.613 → 0.662) and landed level with Elo, which uses no text. The gap to Elo is one game out of 160, so we can't claim it is better.
+- The CNN rollout agrees with frozen Elo on 81% of games vs. 62% for CBOW, so fine-tuning pulls the text vectors toward the same team-strength signal Elo captures.
+- The sample is small (32 training games, 160 test games), so differences of a few points are within noise.
 - **Leakage caveat:** the CNN's CBOW seed was trained on all windows, so its vectors have seen week 1–2 post-game text. The fit on the 32 training games is therefore optimistic. The check against weeks 3+ is still out-of-sample.
 
 ## 🗂️ Repository layout
