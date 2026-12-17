@@ -5,3 +5,10 @@ numpy>=1.21.0
 scikit-learn>=1.0.0
 tqdm>=4.65.0
 matplotlib>=3.5.0
+nflreadpy
+requests
+gensim>=4.3.0
+nltk
+selenium
+python-dotenv
+emoji
